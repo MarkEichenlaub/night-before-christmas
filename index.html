@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>’Twas the Night Before Christmas</title>
+<meta name="description" content="The 1823 poem as a tap-along bedtime picture book: a hidden mouse and a dozen surprises in every scene.">
+<meta name="theme-color" content="#0a1030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111a48'/%3E%3Ccircle cx='38' cy='26' r='15' fill='%23ffeebf'/%3E%3Cpath d='M0 50q16-12 32-4t32-4v22H0z' fill='%23dfe8ff'/%3E%3Cpath d='M16 50l9-20 9 20z' fill='%232f7a68'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" aria-live="off"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="says" aria-hidden="true"></div>
+<nav id="garland" aria-label="Pages"></nav>
+<div id="micecount" title="Mice found"></div>
+<div id="tools">
+  <button id="bSound" class="tool on" aria-label="Sounds on or off" title="Tap sounds"></button>
+  <button id="bMusic" class="tool" aria-label="Music box on or off" title="Music box"></button>
+  <button id="bRead" class="tool" aria-label="Read this page to me" title="Read this page to me"></button>
+  <button id="bFull" class="tool" aria-label="Full screen" title="Full screen"></button>
+</div>
+<section id="panel" aria-live="polite"><div id="text"></div></section>
+<button id="prev" class="turn" aria-label="Back a page"><svg viewBox="0 0 40 40"><path d="M25 8 13 20l12 12"/></svg></button>
+<button id="next" class="turn" aria-label="Next page"><svg viewBox="0 0 40 40"><path d="M15 8l12 12-12 12"/></svg></button>
+<div id="gloss" role="status"></div>
+<div id="dim" aria-hidden="true"></div>
+<dialog id="names">
+  <form method="dialog">
+    <h2>Whose stockings?</h2>
+    <p>Type up to five names, with commas between them.</p>
+    <input id="nameIn" maxlength="70" autocomplete="off" spellcheck="false" placeholder="Holly, Jack">
+    <div class="row"><button value="cancel" class="plain">Never mind</button><button value="ok" class="go">Hang them up</button></div>
+  </form>
+</dialog>
+<noscript>This picture book needs JavaScript turned on.</noscript>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

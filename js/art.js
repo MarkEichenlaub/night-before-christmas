@@ -223,8 +223,8 @@ const A = {};
     const { turn = 0, pipe = false, look = 0, mouth = 'smile', hatFlip = false } = o;
     return `<g class="shead">
       ${at(0, 0, `<path d="M-84,-52 C-92,-150 -26,-200 44,-178 C108,-156 136,-104 130,-44 C128,-30 108,-28 102,-42 C98,-74 88,-94 72,-102 C76,-84 82,-66 84,-52Z" fill="url(#gRed)"/><path d="M44,-178 C76,-148 82,-124 72,-102 C64,-122 50,-134 30,-140 C52,-146 54,-160 44,-178Z" fill="#8a1427" opacity=".5"/><g class="spom"><path d="${blob(117, -30, 21, 21, 9, 4, .56)}" fill="#fff" stroke="#c3cfee" stroke-width="2"/></g>`, hatFlip ? [-1, 1] : 1)}
-      <path d="${scallop([[-94, -20], [-112, 22], [-106, 66], [-84, 108], [-48, 142], [0, 162], [48, 142], [84, 108], [106, 66], [112, 22], [94, -20], [0, -36]].map(([a, b]) => [a, b]), .56)}" fill="#c3cfee"/>
-      <path d="${scallop([[-90, -24], [-107, 18], [-101, 60], [-80, 101], [-46, 134], [0, 153], [46, 134], [80, 101], [101, 60], [107, 18], [90, -24], [0, -36]], .56)}" fill="url(#gBeard)"/>
+      <path d="${scallop([[-94, -20], [-112, 22], [-106, 66], [-84, 108], [-48, 142], [0, 162], [48, 142], [84, 108], [106, 66], [112, 22], [94, -20], [0, -36]].reverse(), .56)}" fill="#c3cfee"/>
+      <path d="${scallop([[-90, -24], [-107, 18], [-101, 60], [-80, 101], [-46, 134], [0, 153], [46, 134], [80, 101], [101, 60], [107, 18], [90, -24], [0, -36]].reverse(), .56)}" fill="url(#gBeard)"/>
       <path d="M-86,-14 C-106,-30 -108,-44 -100,-52 C-88,-46 -80,-32 -76,-20Z" fill="#f0b58c"/><path d="M86,-14 C106,-30 108,-44 100,-52 C88,-46 80,-32 76,-20Z" fill="#f0b58c"/>
       <path d="M-77,-46 C-84,14 -58,52 0,56 C58,52 84,14 77,-46 C60,-70 -60,-70 -77,-46Z" fill="url(#gSkin)"/>
       <g transform="translate(${turn},0)">
@@ -233,7 +233,7 @@ const A = {};
         <path class="rwink" d="M17,-14 Q28,-26 40,-14" stroke="#2b1c30" stroke-width="5" fill="none" stroke-linecap="round"/>
         <g fill="none" stroke="#d98f68" stroke-width="2.600" stroke-linecap="round" opacity=".8"><path d="M-50,-10 L-58,-14 M-50,-4 L-59,-4 M50,-10 L58,-14 M50,-4 L59,-4"/></g>
         <g fill="#fff" stroke="#c3cfee" stroke-width="1.500"><path class="brow" d="M-46,-34 C-40,-46 -20,-46 -12,-36 C-20,-32 -34,-30 -46,-34Z"/><path class="brow" d="M46,-34 C40,-46 20,-46 12,-36 C20,-32 34,-30 46,-34Z"/></g>
-        <path d="${mouth === 'o' ? 'M-9,52 a9,10 0 1 0 18,0 a9,10 0 1 0 -18,0' : mouth === 'laugh' ? 'M-26,44 Q0,46 26,44 Q22,80 0,82 Q-22,80 -26,44Z' : 'M-18,46 Q0,54 18,46 Q14,66 0,68 Q-14,66 -18,46Z'}" fill="#8b2434"/>${mouth === 'laugh' ? '<path d="M-14,72 Q0,62 14,72 Q8,81 0,81 Q-8,81 -14,72Z" fill="#f08a8a"/>' : ''}
+        <path d="${mouth === 'o' ? 'M-9,52 a9,10 0 1 0 18,0 a9,10 0 1 0 -18,0' : mouth === 'laugh' ? 'M-26,44 Q0,46 26,44 Q22,80 0,82 Q-22,80 -26,44Z' : 'M-25,50 Q0,62 25,50 Q18,77 0,78 Q-18,77 -25,50Z'}" fill="#8b2434"/>${mouth === 'smile' ? '<path d="M-12,73 Q0,64 12,73 Q6,77.500 0,77.500 Q-6,77.500 -12,73Z" fill="#f08a8a"/>' : ''}${mouth === 'laugh' ? '<path d="M-14,72 Q0,62 14,72 Q8,81 0,81 Q-8,81 -14,72Z" fill="#f08a8a"/>' : ''}
         <path d="M0,24 C-16,14 -40,20 -56,36 C-68,48 -82,46 -88,38 C-86,62 -58,76 -32,64 C-14,58 -4,48 0,38 C4,48 14,58 32,64 C58,76 86,62 88,38 C82,46 68,48 56,36 C40,20 16,14 0,24Z" fill="#fff" stroke="#c3cfee" stroke-width="2.500" class="stache"/>
         <g class="snose"><ellipse cy="10" rx="17" ry="15" fill="url(#gNose)"/><ellipse cx="-5" cy="4" rx="5" ry="3.500" fill="#fff" opacity=".6"/></g>
         ${pipe ? `<g class="pipe"><path d="M16,58 C36,64 52,66 64,60" stroke="#5a3222" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M54,34 L86,34 C88,58 82,74 68,74 C56,72 52,56 54,34Z" fill="url(#gWood)"/><ellipse cx="70" cy="34" rx="16" ry="5" fill="#2b1512"/><ellipse cx="70" cy="34" rx="11" ry="3" fill="#ff8a3a" class="tw"/></g>` : ''}
@@ -362,7 +362,7 @@ const A = {};
     });
     const B = [[-104, -10, '#e0444a'], [-36, 4, '#ffd05a'], [44, 0, '#5aa7e8'], [108, -12, '#c06ae0'], [-66, -96, '#5fc48a'], [10, -90, '#ff8a4a'], [74, -104, '#e0444a'], [-6, -186, '#ffd05a']];
     return at(x, y, `<rect x="-14" y="4" width="28" height="46" fill="#5a3222"/><path d="M-46,30 H46 L36,78 H-36Z" fill="#b8323f"/><path d="M-50,26 H50 V38 H-50Z" fill="#d9505a"/>
-      <circle cy="-190" r="330" fill="url(#gWarmSoft)" opacity=".55"/><g data-tap="tree">${body}</g>
+      <circle cy="-190" r="330" fill="url(#gWarmSoft)" opacity=".55" class="np"/><g data-tap="tree">${body}</g>
       <g fill="none" stroke="#ffe6a8" stroke-width="3" opacity=".55"><path d="M-126,-26 Q0,26 126,-26 M-102,-112 Q0,-66 102,-112 M-76,-200 Q0,-162 76,-200"/></g>${g('tlights', l)}
       ${B.map((b, i) => bauble(b[0], b[1] - 6, 14, b[2], i)).join('')}
       ${at(0, -424, `<g data-tap="treestar" class="tstar">${hit(40)}<circle r="60" fill="url(#gWarmSoft)"/><path d="${A.star5(30, .48)}" fill="#ffe27a" stroke="#e9a93a" stroke-width="3" stroke-linejoin="round"/></g>`)}`, s);

@@ -23,7 +23,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 #text .ln{padding-left:1.1em;text-indent:-1.1em;opacity:0;transform:translateY(.35em);animation:lnin .6s ease forwards;transition:color .25s;border-radius:.3em}
 #text .ln.reading{color:#ffd978}
 @keyframes lnin{to{opacity:1;transform:none}}
-.w{display:inline;padding:0;border-bottom:.075em dotted rgba(240,192,90,.85);line-height:1.1;text-indent:0;font-weight:inherit}
+.w{cursor:pointer;touch-action:manipulation;border-bottom:.075em dotted rgba(240,192,90,.85);line-height:1.1;text-indent:0;font-weight:inherit}
 .w.act{border-bottom-style:solid;border-bottom-color:rgba(255,138,120,.75)}
 .cap{font-family:'Berkshire Swash',serif;color:var(--gold);font-size:1.5em;line-height:.7}
 .center{text-align:center}
@@ -84,6 +84,9 @@ body.side #prev{left:calc(14px + env(safe-area-inset-left))}
 body.side #next{right:auto;left:calc(46% - 66px)}
 body.side #text{margin:0 auto;padding-bottom:36px}
 body.side #micecount{left:calc(46% + 12px)}
+body.side #garland{z-index:6}
+body.side #tools{top:auto;right:auto;bottom:14px;left:23%;transform:translateX(-50%)}
+body.side .tool{width:42px;height:42px}
 
 /* ---------- scene animation ---------- */
 .scene [data-tap]{cursor:pointer}

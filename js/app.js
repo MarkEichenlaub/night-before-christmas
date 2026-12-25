@@ -116,10 +116,11 @@
   const says = $('#says');
   function say(msg, at, ms = 2600) {
     const [x, y] = Array.isArray(at) ? at : (r => [r.left + r.width / 2, r.top + Math.min(12, r.height * .1)])(at.getBoundingClientRect());
-    [...says.children].forEach(o => { if (o.dataset.m === msg || says.children.length > 2) o.remove(); });
     const b = document.createElement('div'); b.className = 'say'; b.dataset.m = msg; b.textContent = msg; says.appendChild(b);
     const w = b.offsetWidth, h = b.offsetHeight, lo = side ? W * .46 : 0, X = Math.max(lo + w / 2 + 8, Math.min(W - w / 2 - 8, x)), Y = Math.max(h + 56, Math.min(H - 20, y - 8));
     b.style.left = X + 'px'; b.style.top = Y + 'px'; b.style.setProperty('--tail', Math.max(16, Math.min(w - 16, w / 2 + x - X)) + 'px');
+    const box = o => { const ow = o.offsetWidth / 2, x0 = parseFloat(o.style.left), y0 = parseFloat(o.style.top); return [x0 - ow, x0 + ow, y0 - o.offsetHeight, y0 + 10]; }, n = box(b);
+    [...says.children].forEach(o => { if (o === b) return; const q = box(o); if (o.dataset.m === msg || (q[0] < n[1] && q[1] > n[0] && q[2] < n[3] && q[3] > n[2])) o.remove(); });
     requestAnimationFrame(() => b.classList.add('up')); setTimeout(() => { b.classList.remove('up'); setTimeout(() => b.remove(), 300); }, Math.max(ms, 900 + msg.length * 55));
   }
 
@@ -149,7 +150,7 @@
     text.className = P.html ? 'center' : '';
     if (P.html) text.innerHTML = P.html({ names, mice });
     else {
-      text.innerHTML = P.lines.map((l, k) => `<div class="ln" style="animation-delay:${.15 + k * .22}s">${l.replace(/\[([^|\]]+)\|([^\]]+)\]/g, (m, a, b) => `<button class="w" data-g="${b}">${a}</button>`).replace(/\{([^|}]+)\|([^}]+)\}/g, (m, a, b) => `<button class="w act" data-a="${b}">${a}</button>`)}</div>`).join('');
+      text.innerHTML = P.lines.map((l, k) => `<div class="ln" style="animation-delay:${.15 + k * .22}s">${l.replace(/\[([^|\]]+)\|([^\]]+)\]/g, (m, a, b) => `<span role="button" tabindex="0" class="w" data-g="${b}">${a}</span>`).replace(/\{([^|}]+)\|([^}]+)\}/g, (m, a, b) => `<span role="button" tabindex="0" class="w act" data-a="${b}">${a}</span>`)}</div>`).join('');
       const w = document.createTreeWalker(text.firstChild, NodeFilter.SHOW_TEXT), t = w.nextNode(), m = /^[“”’‘]?./u.exec(t.data)[0], s = document.createElement('span');
       s.className = 'cap'; s.textContent = m; t.data = t.data.slice(m.length); t.parentNode.insertBefore(s, t);
     }
@@ -175,7 +176,9 @@
   }
   function count(bump) { const m = $('#micecount'); m.innerHTML = `<svg viewBox="-52 -44 116 70">${A.mouse()}</svg><span>${mice.size}/14</span>`; if (bump) { m.classList.add('show'); m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump'); } }
   function tap(el, e) {
-    const name = el.dataset.tap, h = live.page.on && live.page.on[name] || COMMON[name]; if (!h) return;
+    let name, h; /* a part with nothing of its own to do passes the tap up to whatever holds it */
+    while (el) { name = el.dataset.tap; h = live.page.on && live.page.on[name] || COMMON[name]; if (h) break; el = el.parentNode.closest('[data-tap]'); }
+    if (!h) return;
     el.classList.add('tapped'); if (e && name !== 'mouse') fx.burst('star', e.clientX, e.clientY, 3, { v: 80, size: .6 });
     h(el, live, e);
   }
@@ -200,7 +203,8 @@
   ['touchend', 'click', 'keydown'].forEach(n => document.addEventListener(n, () => Snd.init(), { passive: true }));
   document.addEventListener('keydown', e => {
     if ($('#names').open || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && e.target === document.body)) { e.preventDefault(); go(cur + 1); }
+    if ((k === 'Enter' || k === ' ') && e.target.classList && e.target.classList.contains('w')) { e.preventDefault(); e.target.click(); }
+    else if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && e.target === document.body)) { e.preventDefault(); go(cur + 1); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); } else if (k === 'Home') go(0); else if (k === 'Escape') hideGloss();
   });
   document.addEventListener('contextmenu', e => { if (!e.target.closest('input')) e.preventDefault(); });
@@ -210,7 +214,7 @@
   const gl = $('#gloss'); let glT = 0;
   function hideGloss() { gl.classList.remove('up'); }
   text.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    const b = e.target.closest('button,.w'); if (!b) return; const d = b.dataset;
     if (d.g) {
       gl.innerHTML = d.g.replace(/\*([^*]+)\*/g, '<b>$1</b>'); const r = b.getBoundingClientRect(), w = Math.min(gl.offsetWidth, W); gl.style.left = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, r.left + r.width / 2)) + 'px'; gl.style.top = Math.max(gl.offsetHeight + 60, r.top - 8) + 'px';
       gl.classList.add('up'); Snd.boop(); clearTimeout(glT); glT = setTimeout(hideGloss, 6500);

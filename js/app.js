@@ -75,7 +75,7 @@
       jelly: { c: ['#ff6b8f', '#e8396d', '#ffb1c4'], g: 420, v: 260, s: [3, 9], l: 1, o: 1 }, seed: { c: ['#fff', '#f1ecff'], g: -26, v: 90, s: [9, 18], l: 4, wind: 60 },
       crumb: { c: ['#c98a4b', '#e0a85c', '#8a5a36'], g: 500, v: 150, s: [2, 5], l: .8, o: 1 }, drop: { c: ['#8fd0ff', '#cfe9ff'], g: 300, v: 130, s: [3, 5], l: .8, o: 1 }
     };
-    function size() { const r = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0); weather(wx, true); }
+    function size() { const r = Math.min(1.5, devicePixelRatio || 1); w = innerWidth; h = innerHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0); weather(wx, true); }
     function burst(k, px, py, n = 10, o = {}) {
       const q = K[k]; if (!q) return; if (P.length > 420) P.splice(0, P.length - 420); const u = Math.max(.6, Math.min(1.6, Math.min(w, h) / 760));
       for (let i = 0; i < n; i++) {
@@ -127,8 +127,8 @@
   /* ---------- scenes ---------- */
   function mount(i, dir) {
     const P = PAGES[i], el = document.createElement('div'); el.className = 'scene' + (dir < 0 ? ' from-left' : '');
-    el.innerHTML = `<svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" xmlns="${NS}">${P.art({ names, mice, last: PAGES.length - 1 })}</svg>`;
-    const svg = el.firstChild, T = [];
+    el.innerHTML = P.art({ names, mice }).split(A.split).map(s => `<svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" xmlns="${NS}">${s}</svg>`).join('');
+    const svg = el.lastChild, T = [];
     const S = {
       page: P, el, svg, names, mice, st: {}, fx, Snd, say, go,
       $: q => svg.querySelector(q), $$: q => [...svg.querySelectorAll(q)],

@@ -104,7 +104,7 @@ const A = {};
   A.stars = (seed, n, x0 = -800, x1 = 1800, y0 = -600, y1 = 420) => {
     const q = rnd(seed); let s = '';
     for (let i = 0; i < n; i++) {
-      const x = x0 + q() * (x1 - x0), y = y0 + q() * (y1 - y0), r = .9 + q() * q() * 2.4, tw = q() < .35;
+      const x = x0 + q() * (x1 - x0), y = y0 + q() * (y1 - y0), r = .9 + q() * q() * 2.4, tw = q() < .22;
       if (q() < .08) s += at(x, y, `<path d="${star4(5 + q() * 7)}" fill="#fff6d8" class="tw" style="animation-delay:-${f(q() * 6)}s"/>`);
       else s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff8e0" opacity="${f(.4 + q() * .6)}"${tw ? ` class="tw" style="animation-delay:-${f(q() * 6)}s;animation-duration:${f(2 + q() * 4)}s"` : ''}/>`;
     }
@@ -112,6 +112,8 @@ const A = {};
   };
   /* The dark patches are the real maria of the near side, roughly placed, and the
      Jade Rabbit that Chinese stories see in them fades in when the moon is tapped. */
+  /* everything before this mark goes in its own layer, so twinkling stars don't redraw the scenery */
+  A.split = '<!--split-->';
   A.moon = (x, y, r, tap = 'moon') => at(x, y, `
     <circle r="275" fill="url(#gHalo)"/>
     <g data-tap="${tap}"><g class="moonb"><circle r="100" fill="url(#gMoon)"/>
@@ -179,7 +181,7 @@ const A = {};
     <g data-tap="door"><path d="M-18,0 V-78 A28,28 0 0 1 38,-78 V0Z" fill="#e8edff"/><path d="M-13,0 V-76 A23,23 0 0 1 33,-76 V0Z" fill="url(#gRedS)"/><circle cx="26" cy="-38" r="3" fill="#ffd772"/>${at(10, -62, A.wreath(14))}</g>
     <path d="M-34,0 H54 V8 H-34Z M-42,8 H62 V17 H-42Z" fill="#aebfee"/>${fluffy('M-32,-1 H-20 M42,-1 H52', 9)}
     <g fill="none" stroke="#2c376f" stroke-width="2"><path d="M-112,-212 Q-60,-186 10,-206 Q80,-186 132,-212"/></g>
-    <g class="eaves">${['#ff5d5d', '#ffd84d', '#5fd38a', '#6fb7ff', '#ff8ad0', '#ffd84d', '#ff5d5d', '#5fd38a', '#6fb7ff'].map((c, i) => { const t = i / 8, X = -108 + t * 236, Y = -212 + Math.abs(Math.sin(t * Math.PI * 2)) * 19; return `<circle cx="${f(X)}" cy="${f(Y + 3)}" r="4.6" fill="${c}" class="bl" style="animation-delay:-${i * .4}s"/>`; }).join('')}</g>`, s);
+    <g class="eaves">${['#ff5d5d', '#ffd84d', '#5fd38a', '#6fb7ff', '#ff8ad0', '#ffd84d', '#ff5d5d', '#5fd38a', '#6fb7ff'].map((c, i) => { const t = i / 8, X = -108 + t * 236, Y = -212 + Math.abs(Math.sin(t * Math.PI * 2)) * 19; return `<circle cx="${f(X)}" cy="${f(Y + 3)}" r="4.6" fill="${c}"${s > .6 ? ` class="bl" style="animation-delay:-${i * .4}s"` : ''}/>`; }).join('')}</g>`, s);
 
   A.snowman = (x, y, s = 1) => at(x, y, `<g data-tap="snowman" class="snowman"><ellipse cy="2" rx="60" ry="10" fill="#6f86c8" opacity=".5"/>
     <path d="M44,-92 L88,-122 M76,-114 L82,-130 M76,-114 L94,-112" stroke="#5a3727" stroke-width="5" stroke-linecap="round" fill="none"/>

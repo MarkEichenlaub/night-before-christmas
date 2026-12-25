@@ -46,7 +46,7 @@ const COMMON = {}, PAGES = [];
   PAGES.push({
     id: 'cover', music: 'silent', weather: { n: 90, wind: 6 },
     html: ({ names }) => `<div class="by">by Clement Clarke Moore, 1823${names.length ? ` &nbsp;·&nbsp; a bedtime book for ${names.length > 1 ? names.slice(0, -1).join(', ') + ' &amp; ' + names[names.length - 1] : names[0]}` : ''}</div><button class="big" data-do="open">Open the book</button><button class="link" data-do="names">${names.length ? 'Change the names on the stockings' : 'Put names on the stockings'}</button>`,
-    art: () => A.sky() + A.stars(11, 130) + A.moon(912, 292, 74) + A.cloud(200, 260, 320, 60, 3) + A.cloud(1250, 180, 420, 80, 5) + A.cloud(-250, 120, 380, 70, 8) +
+    art: () => A.sky() + A.stars(11, 130) + A.split + A.moon(912, 292, 74) + A.cloud(200, 260, 320, 60, 3) + A.cloud(1250, 180, 420, 80, 5) + A.cloud(-250, 120, 380, 70, 8) +
       `<g class="np"><g class="fly">${A.team({ flat: '#0a1236' })}</g></g>` +
       A.hill('M-1000,560 C-600,440 -300,560 0,520 C300,470 560,560 800,500 C1100,430 1500,560 2000,480', 'url(#gSnow4)') +
       [[-420, 560, 120], [-340, 555, 150], [40, 530, 100], [640, 540, 90], [1000, 510, 130], [1090, 505, 100], [1400, 540, 150]].map(([x, y, h]) => A.pine(x, y, h, { flat: '#22336f' })).join('') +
@@ -143,7 +143,7 @@ const COMMON = {}, PAGES = [];
   PAGES.push({
     id: 'moon', music: 'silent', mouse: 'I have the best view on the block.', weather: { n: 26, wind: 4, fall: .7 },
     lines: ['The {moon|moon} on the [breast|The *breast* of the snow is its smooth, round top.] of the new-fallen snow', 'Gave the [lustre|*Lustre* is a soft shine. The moon made the yard as bright as lunchtime!] of mid-day to objects below,', 'When, what to my wondering eyes should appear,', 'But a [miniature|*Miniature* means very, very small.] sleigh, and {eight tiny reindeer|team},'],
-    art: () => A.sky('gSkyB') + A.stars(21, 90) + A.moon(640, 262, 176) + A.cloud(200, 130, 300, 52, 2, '#fff', .2) + A.cloud(1220, 240, 380, 70, 6, '#fff', .2) + A.cloud(-300, 220, 380, 70, 4, '#fff', .2) +
+    art: () => A.sky('gSkyB') + A.stars(21, 90) + A.split + A.moon(640, 262, 176) + A.cloud(200, 130, 300, 52, 2, '#fff', .2) + A.cloud(1220, 240, 380, 70, 6, '#fff', .2) + A.cloud(-300, 220, 380, 70, 4, '#fff', .2) +
       A.hill('M-1000,560 C-500,450 -200,540 100,520 C400,490 700,560 1000,500 C1300,450 1700,540 2000,500', '#8fa6de') + [[430, 528, 90], [480, 532, 70], [760, 540, 100], [1100, 500, 130], [1180, 495, 110], [-200, 530, 130]].map(([x, y, h]) => A.pine(x, y, h, { flat: '#3d5196' })).join('') +
       [[560, 548, .22], [620, 552, .18], [690, 546, .2]].map(([x, y, s]) => A.house(x, y, s)).join('') +
       A.hill('M-1000,600 C-500,540 0,620 400,580 C700,556 1000,610 1300,570 C1600,540 1800,590 2000,560', 'url(#gSnow)') + `<path d="M900,640 L700,760 L760,770 L930,660Z M792,612 L650,690 L690,696 L806,624Z" fill="#8fa6de" opacity=".5"/>` +
@@ -171,7 +171,7 @@ const COMMON = {}, PAGES = [];
   PAGES.push({
     id: 'driver', music: 'jingle', mouse: 'Wheeeee!', weather: { n: 40, wind: -420, fall: .6 },
     lines: ['With a little old {driver|santa}, so lively and quick,', 'I knew in a moment it must be St. Nick.', 'More [rapid|*Rapid* means fast.] than {eagles|eagle} his [coursers|*Coursers* are fast runners. He means the reindeer!] they came,', 'And he {whistled|santa}, and shouted, and called them by name;'],
-    art: () => A.sky() + A.stars(31, 110) + A.moon(130, 170, 62) + [[-600, 200, 500], [1300, 130, 460], [560, 60, 380], [-200, 640, 520], [900, 730, 620], [300, 800, 700], [1500, 640, 500]].map(([x, y, w], i) => at(x, y, `<g data-tap="cloud"><path d="${blob(0, 0, w / 2, w * .11, 13, i + 2, .57, .1)}" fill="#8ea4e4" opacity=".34"/></g>`)).join('') + [[40, 380, 130], [-60, 460, 190], [10, 560, 120], [650, 180, 150], [760, 120, 90], [980, 330, 120], [560, 730, 200], [940, 640, 130], [-500, 300, 220], [-700, 520, 260], [1300, 420, 240], [1500, 250, 180]].map(a => speed(...a)).join('') +
+    art: () => A.sky() + A.stars(31, 110) + A.split + A.moon(130, 170, 62) + [[-600, 200, 500], [1300, 130, 460], [560, 60, 380], [-200, 640, 520], [900, 730, 620], [300, 800, 700], [1500, 640, 500]].map(([x, y, w], i) => at(x, y, `<g data-tap="cloud"><path d="${blob(0, 0, w / 2, w * .11, 13, i + 2, .57, .1)}" fill="#8ea4e4" opacity=".34"/></g>`)).join('') + [[40, 380, 130], [-60, 460, 190], [10, 560, 120], [650, 180, 150], [760, 120, 90], [980, 330, 120], [560, 730, 200], [940, 640, 130], [-500, 300, 220], [-700, 520, 260], [1300, 420, 240], [1500, 250, 180]].map(a => speed(...a)).join('') +
       at(900, 474, `<g class="dbob" data-tap="deerx">${A.deer({ blanket: '#2f7a5c' })}</g>`, 1.02) + at(812, 524, `<g class="dbob" style="animation-delay:-.3s" data-tap="deerx">${A.deer()}</g>`, 1.1) +
       at(408, 566, `<path d="M118,-142 Q210,-60 330,-34 M130,-40 L322,-16" stroke="#5a2f1c" stroke-width="6" fill="none"/><g data-tap="mouse" class="mspot">${at(-150, -196, hit(40) + A.mouse({ scarf: true }), [-.72, .72], 0)}</g>${A.sleigh({ head: { turn: 10, look: 3, mouth: 'o' } })}${at(150, -120, `<g data-tap="lantern" class="lantern on"><path d="M-2,-20 Q10,-34 16,-18" stroke="#8a5a14" stroke-width="4" fill="none"/><g class="lg2"><circle cy="0" r="70" fill="url(#gWarmSoft)"/></g><path d="M-13,-16 H13 L16,16 H-16Z" fill="#ffd87a" stroke="#8a5a14" stroke-width="4"/><path d="M-10,-16 L0,-27 L10,-16Z" fill="#8a5a14"/>${hit(30)}</g>`, .9)}`, 1.5) +
       at(170, 700, `<g data-tap="eagle"><g class="eaglefly">${hit(100, 0, -20)}${eagle()}</g></g>`, 1.05),
@@ -202,7 +202,7 @@ const COMMON = {}, PAGES = [];
   PAGES.push({
     id: 'names', music: 'jingle', mouse: 'Giddyup, Cupid!', weather: { n: 36, wind: -120, fall: .7 },
     lines: ['“Now, {Dasher|deer:0}! now, {Dancer|deer:1}! now, {Prancer|deer:2} and {Vixen|deer:3}!', 'On, {Comet|deer:4}! on, {Cupid|deer:5}! on, {Donder|deer:6} and {Blitzen|deer:7}!', 'To the top of the porch! to the top of the wall!', 'Now {dash away! dash away! dash away all!|dash}”'],
-    art: () => A.sky() + A.stars(41, 120) + A.cloud(-300, 200, 420, 80, 3) + A.cloud(1350, 300, 420, 80, 6) + A.cloud(480, 390, 700, 70, 9, '#fff', .1) +
+    art: () => A.sky() + A.stars(41, 120) + A.split + A.cloud(-300, 200, 420, 80, 3) + A.cloud(1350, 300, 420, 80, 6) + A.cloud(480, 390, 700, 70, 9, '#fff', .1) +
       NM.map((n, i) => { const X = 98 + (i % 4) * 244, Y = i < 4 ? 226 : 560, r = i % 2 ? 18 : 0; return at(X, Y + r - (i < 4 ? 0 : 6), `<g data-tap="deer" data-i="${i}" class="nd"><rect x="-110" y="-190" width="260" height="310" fill="transparent"/><g class="ndj"><g class="dbob" style="animation-delay:-${f(i * .19)}s">${A.deer(LOOK[i])}</g></g>${at(24, 116, `<g class="tag"><path d="M-84,-24 H84 L72,0 L84,24 H-84 L-72,0Z" fill="#b32636"/><path d="M-66,-24 H66 V24 H-66Z" fill="#d5404a"/><text y="13" text-anchor="middle" font-family="'Berkshire Swash',serif" font-size="38" fill="#fff3da">${n}</text></g>`)}${i === 5 ? at(68, -190, `<g data-tap="mouse" class="mspot">${hit(44)}${A.mouse()}</g>`, .8) : ''}</g>`, .84); }).join('') +
       at(500, 752, `<g data-tap="dash" class="dashb"><rect x="-1" y="-1" width="2" height="2" fill="transparent"/></g>`) + '<rect class="flash np" x="-1000" y="-1000" width="3000" height="2800" fill="#fff" opacity="0"/>',
     enter(S) { S.st.song = []; S.after(5200, () => { if (!S.st.song.length) S.say('Every reindeer is a bell. Try Prancer, Prancer, Prancer…', S.$('[data-tap="deer"][data-i="2"]'), 4800); }); },
@@ -229,7 +229,7 @@ const COMMON = {}, PAGES = [];
       const q = A.rnd(17), cols = ['#d9793a', '#c94f3a', '#e0a83c', '#a8623a', '#b8863a']; let lv = '';
       for (let i = 0; i < 34; i++) { const t = i / 34, X = 60 + t * 760 + (q() - .5) * 190, Y = 690 - t * 560 + (q() - .5) * 210; lv += at(X, Y, `<g class="leafy" style="animation-delay:-${f(q() * 4)}s;animation-duration:${f(3 + q() * 3)}s"><path d="${A.leafPath}" fill="${cols[i % 5]}" transform="scale(${f(1.1 + q() * 1.1)}) rotate(${f(q() * 360)})"/></g>`); }
       const curl = (d, k) => `<path d="${d}" stroke="#cfe0ff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".5" class="curl" pathLength="100" style="animation-delay:-${k}s"/>`;
-      return A.sky() + A.stars(51, 100) + A.moon(860, 150, 66) + A.cloud(300, 90, 340, 60, 3) + A.cloud(-320, 260, 420, 80, 4) + A.cloud(1330, 220, 420, 80, 5) +
+      return A.sky() + A.stars(51, 100) + A.split + A.moon(860, 150, 66) + A.cloud(300, 90, 340, 60, 3) + A.cloud(-320, 260, 420, 80, 4) + A.cloud(1330, 220, 420, 80, 5) +
         A.hill('M-1000,700 C-500,600 0,740 400,690 C800,650 1200,720 2000,640', 'url(#gSnow4)') + [[-420, 690, 170], [-300, 690, 210], [1250, 690, 220], [1370, 690, 180]].map(([x, y, h]) => A.pine(x, y, h, { flat: '#22336f' })).join('') +
         at(0, 0, A.smoke(916, 312, 4)) + A.house(740, 930, 1.68) +
         A.hill('M-1000,790 C-500,740 0,810 420,780 C500,775 560,790 620,800', 'url(#gSnow2)') +
@@ -254,7 +254,7 @@ const COMMON = {}, PAGES = [];
     lines: ['And then, [in a twinkling|*In a twinkling* means as fast as you can blink.], I heard on the roof', 'The prancing and [pawing|*Pawing* means scraping the ground with a foot.] of each little {hoof|hooves}.', 'As I drew in my head, and was {turning around|turner},', 'Down the chimney {St. Nicholas|drop} came with a [bound|A *bound* is a great big jump.].'],
     art: ({ names }) => {
       const cx = 236;
-      return A.sky('gSkyD', -900, 300) + A.stars(61, 100, -800, 1800, -600, 200) + A.moon(560, 60, 40) +
+      return A.sky('gSkyD', -900, 300) + A.stars(61, 100, -800, 1800, -600, 200) + A.split + A.moon(560, 60, 40) +
         /* cutaway house: attic, floor, room */
         `<path d="M-1000,262 H2000 V470 H-1000Z" fill="#5a3a30"/><g stroke="#3b2420" stroke-width="9">${Array.from({ length: 26 }, (_, i) => `<path d="M${-960 + i * 118},262 V452"/>`).join('')}</g><path d="M-1000,262 H2000 V470 H-1000Z" fill="#1a0e1c" opacity=".42"/>
         <rect x="-1000" y="446" width="3000" height="26" fill="url(#gWood)"/><rect x="-1000" y="470" width="3000" height="230" fill="#643050"/><rect x="-1000" y="470" width="3000" height="230" fill="url(#pWall)"/><path d="M-1000,472 H2000 V488 H-1000Z" fill="#d9bf9f"/><path d="M-1000,676 H2000 V702 H-1000Z" fill="#a98a7c"/>
@@ -420,7 +420,7 @@ const COMMON = {}, PAGES = [];
   PAGES.push({
     id: 'away', music: 'silent', mouse: 'Good night, big moon!', weather: { n: 30, wind: 14, fall: .5 },
     lines: ['He sprang to his sleigh, to his team gave a {whistle|flyer},', 'And away they all flew like the {down of a thistle|thistle}.', 'But I heard him [exclaim|To *exclaim* is to call out loudly.], [ere|*Ere* is an old word for “before.”] he drove out of sight,', '“{Happy Christmas to all, and to all a good-night|flyer}.”'],
-    art: () => A.sky('gSkyD', -900, 700) + A.stars(71, 190) + A.moon(150, 150, 62) + constel('orion', 330, 210, 1.05) + constel('cass', 500, 72, 1) + constel('dipper', 880, 452, .95) +
+    art: () => A.sky('gSkyD', -900, 700) + A.stars(71, 190) + A.split + A.moon(150, 150, 62) + constel('orion', 330, 210, 1.05) + constel('cass', 500, 72, 1) + constel('dipper', 880, 452, .95) +
       A.hill('M-1000,600 C-500,500 -100,600 300,560 C700,520 1000,600 1400,540 C1700,500 1900,560 2000,530', 'url(#gSnow4)') + [[-500, 590, 150], [-380, 580, 120], [560, 560, 90], [1050, 580, 120], [1300, 560, 160], [1420, 556, 130]].map(([x, y, h]) => A.pine(x, y, h, { flat: '#1c2a62' })).join('') +
       A.hill('M-1000,660 C-400,580 100,680 500,630 C900,590 1300,680 2000,620', 'url(#gSnow3)') + [[215, 662, .34], [330, 672, .3], [640, 648, .32], [760, 650, .36], [905, 662, .3], [-160, 650, .4], [1180, 664, .4], [1340, 668, .34]].map(([x, y, s]) => A.house(x, y, s)).join('') + at(480, 652, '<path d="M-44,0 V-70 H44 V0Z M-14,-70 V-120 L0,-170 L14,-120 V-70Z" fill="#46568f"/><path d="M-52,-68 L0,-100 L52,-68Z" fill="#fff"/><path d="M-9,0 V-24 a9,9 0 0 1 18,0 V0Z M-32,-22 V-40 a6,6 0 0 1 12,0 V-22Z M20,-22 V-40 a6,6 0 0 1 12,0 V-22Z" fill="#ffd06a"/><path d="M0,-170 V-188 M-7,-181 H7" stroke="#ffe9a8" stroke-width="4"/>') + [[270, 690, 90], [570, 674, 80], [840, 680, 100], [980, 690, 130]].map(([x, y, h]) => A.pine(x, y, h, {})).join('') +
       `<path d="M-60,740 C150,640 330,520 520,430 C560,410 600,396 640,372" stroke="#ffe9a8" stroke-width="9" stroke-dasharray=".1 17" stroke-linecap="round" fill="none" opacity=".75" class="tw"/>` +
@@ -442,7 +442,7 @@ const COMMON = {}, PAGES = [];
     art: ({ mice }) => {
       const spots = []; for (let r = 0; r < 3; r++) { const n = [6, 5, 3][r]; for (let i = 0; i < n; i++) spots.push([500 + (i - (n - 1) / 2) * 112, 760 - r * 62, r]); }
       const cols = ['#d5323e', '#2f7a5c', '#3f7fc4', '#8a4fc0', '#d9793a'];
-      return A.sky() + A.stars(81, 150) + A.moon(812, 176, 88) + A.cloud(180, 120, 300, 54, 3) + A.cloud(1250, 220, 420, 80, 5) + A.cloud(-280, 180, 380, 70, 6) +
+      return A.sky() + A.stars(81, 150) + A.split + A.moon(812, 176, 88) + A.cloud(180, 120, 300, 54, 3) + A.cloud(1250, 220, 420, 80, 5) + A.cloud(-280, 180, 380, 70, 6) +
         A.hill('M-1000,560 C-600,450 -200,560 100,520 C500,480 800,560 1100,510 C1500,450 1800,540 2000,500', 'url(#gSnow4)') + A.hill('M-1000,640 C-400,570 100,650 500,610 C900,580 1400,650 2000,600', 'url(#gSnow3)') +
         A.smoke(586, 262, 5) + A.house(500, 640, .98, {}) + A.pine(116, 690, 300, { tap: 'pine', lights: true }) + A.pine(-240, 690, 320) + A.pine(-420, 690, 250) + A.pine(1190, 700, 340) + A.pine(1370, 700, 260) + A.pine(830, 676, 250, { tap: 'pine', lights: true }) + A.pine(955, 700, 310, { tap: 'pine', lights: true }) +
         A.hill('M-1000,690 C-500,640 0,700 400,672 C800,650 1200,700 2000,670', 'url(#gSnow2)') + A.snowman(236, 742, .8) +
